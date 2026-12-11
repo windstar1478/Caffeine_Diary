@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { calculateAverageCutoff, calculateSleepDifficultyRates } = require('../../shared/stats');
+const { buildDailyRecords } = require('../../shared/dailyRecords');
 
 const router = express.Router();
 const dataDirectory = path.join(__dirname, '../../data');
@@ -20,14 +21,17 @@ router.get('/', async (req, res) => {
       records = sample.dailyRecords;
       message = '발표용 가상 데이터입니다. 실제 사용자 기록이 아닙니다.';
     } else {
-      // B 담당의 실제 저장 형식 확정 후, 섭취일별로 수면 기록을 결합합니다.
+      // records.json + sleep.json을 섭취일별로 묶어 샘플과 같은 dailyRecords 형식으로 변환합니다. (#6)
       const contents = await Promise.all(['records.json', 'sleep.json'].map(async (name) => {
         const text = await fs.readFile(path.join(dataDirectory, name), 'utf8');
         return text.trim() ? JSON.parse(text) : [];
       }));
-      const isEmpty = contents.every((value) => Array.isArray(value) && value.length === 0);
-      if (!isEmpty) {
-        return res.status(409).json({ message: '실제 기록이 있습니다. 저장 형식에 맞춘 통계 연결 작업이 필요합니다. 샘플 데이터는 사용할 수 있습니다.' });
+      const [intakeRecords, sleepLogs] = contents;
+      records = buildDailyRecords(intakeRecords, sleepLogs);
+      if (records.length > 0) {
+        message = '실제 기록 기준 통계입니다. 수면 기록이 있는 날만 집계합니다.';
+      } else if (intakeRecords.length > 0) {
+        message = '섭취 기록은 있지만 아침 수면 기록이 아직 없습니다. 다음 날 아침 수면을 기록하면 통계가 표시됩니다.';
       }
     }
 

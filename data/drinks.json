@@ -1,0 +1,110 @@
+[
+  {
+    "id": "starbucks-americano-short",
+    "name": "스타벅스 아메리카노 Short",
+    "brand": "스타벅스",
+    "size": "Short 237ml",
+    "category": "coffee",
+    "caffeineMg": 75,
+    "source": "Starbucks 공개 수치 (Caffè Americano: Short 75 / Tall 150 / Grande 225 / Venti 300mg)"
+  },
+  {
+    "id": "starbucks-americano-tall",
+    "name": "스타벅스 아메리카노 Tall",
+    "brand": "스타벅스",
+    "size": "Tall 355ml",
+    "category": "coffee",
+    "caffeineMg": 150,
+    "source": "Starbucks 공개 수치 (Caffè Americano: Short 75 / Tall 150 / Grande 225 / Venti 300mg)"
+  },
+  {
+    "id": "starbucks-americano-grande",
+    "name": "스타벅스 아메리카노 Grande",
+    "brand": "스타벅스",
+    "size": "Grande 473ml",
+    "category": "coffee",
+    "caffeineMg": 225,
+    "source": "Starbucks 공개 수치 (Caffè Americano: Short 75 / Tall 150 / Grande 225 / Venti 300mg)"
+  },
+  {
+    "id": "starbucks-americano-venti",
+    "name": "스타벅스 아메리카노 Venti",
+    "brand": "스타벅스",
+    "size": "Venti 591ml",
+    "category": "coffee",
+    "caffeineMg": 300,
+    "source": "Starbucks 공개 수치 (Caffè Americano: Short 75 / Tall 150 / Grande 225 / Venti 300mg)"
+  },
+  {
+    "id": "starbucks-latte-tall",
+    "name": "스타벅스 카페 라떼 Tall",
+    "brand": "스타벅스",
+    "size": "Tall 355ml",
+    "category": "coffee",
+    "caffeineMg": 75,
+    "source": "Starbucks 공개 수치 (Caffè Latte: Tall 75 / Grande 150mg)"
+  },
+  {
+    "id": "starbucks-latte-grande",
+    "name": "스타벅스 카페 라떼 Grande",
+    "brand": "스타벅스",
+    "size": "Grande 473ml",
+    "category": "coffee",
+    "caffeineMg": 150,
+    "source": "Starbucks 공개 수치 (Caffè Latte: Tall 75 / Grande 150mg)"
+  },
+  {
+    "id": "espresso-1shot",
+    "name": "에스프레소 1샷",
+    "brand": "공통",
+    "size": "1샷",
+    "category": "coffee",
+    "caffeineMg": 75,
+    "source": "Starbucks 공식 (에스프레소 1샷 약 75mg) — 샷 추가 시 1샷당 더해서 입력"
+  },
+  {
+    "id": "cafe-americano-generic",
+    "name": "카페 아메리카노 (일반 기준)",
+    "brand": "공통",
+    "size": "250ml",
+    "category": "coffee",
+    "caffeineMg": 132,
+    "source": "식약처 「식품통계로 알아보는 음료류 이야기」(2021) — 한국소비자원 2026 차음료 비교 자료 인용"
+  },
+  {
+    "id": "compose-americano-ice",
+    "name": "컴포즈커피 아이스 아메리카노",
+    "brand": "컴포즈커피",
+    "size": "20oz 591ml",
+    "category": "coffee",
+    "caffeineMg": 156,
+    "source": "영양정보 DB(지니어트) 인용치 — 공식 홈페이지 수치로 재확인 필요"
+  },
+  {
+    "id": "redbull-250",
+    "name": "레드불 에너지 드링크",
+    "brand": "레드불",
+    "size": "250ml",
+    "category": "energy",
+    "caffeineMg": 62.5,
+    "source": "레드불 코리아 공식 (250ml 62.5mg)"
+  },
+  {
+    "id": "redbull-355",
+    "name": "레드불 에너지 드링크",
+    "brand": "레드불",
+    "size": "355ml",
+    "category": "energy",
+    "caffeineMg": 88.75,
+    "source": "레드불 코리아 공식 (355ml 88.75mg)"
+  },
+  {
+    "id": "hot6-250",
+    "name": "핫식스",
+    "brand": "롯데칠성",
+    "size": "250ml",
+    "category": "energy",
+    "caffeineMg": 62,
+    "source": "식약청 카페인 함량 조사 (2012, 1회 제공량 61.85mg) — 현재 제품 라벨로 재확인 필요"
+  }
+]

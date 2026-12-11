@@ -6,6 +6,7 @@
   <title>스마트 카페인 컷오프 다이어리</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="input.css">
 </head>
 <body>
   <!-- 공통 헤더 -->
@@ -49,8 +50,59 @@
     <!-- ======================================================== -->
     <!-- [담당 B] 카페인 섭취 기록 & 수면 체감 상태 입력 -->
     <!-- ======================================================== -->
-    <section>
-      
+    <section id="section-intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">카페인 섭취 기록</h2>
+
+      <form id="intake-form" novalidate>
+        <div class="form-group">
+          <label for="drink-select">음료</label>
+          <select id="drink-select" required>
+            <option value="">음료 목록을 불러오는 중...</option>
+          </select>
+        </div>
+
+        <!-- 목록에 없는 음료: 직접 입력 -->
+        <div id="custom-drink-fields" class="intake-custom" hidden>
+          <div class="form-group">
+            <label for="custom-drink-name">음료 이름</label>
+            <input type="text" id="custom-drink-name" maxlength="40" placeholder="예: 편의점 아이스커피">
+          </div>
+          <div class="form-group">
+            <label for="custom-caffeine-mg">카페인 함량 (mg)</label>
+            <input type="number" id="custom-caffeine-mg" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="예: 120">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="intake-time">섭취 시각</label>
+          <input type="datetime-local" id="intake-time" required>
+        </div>
+
+        <p id="drink-info" class="intake-info" aria-live="polite"></p>
+
+        <div class="intake-actions">
+          <button type="submit" id="intake-submit" class="btn btn-primary">기록 저장</button>
+          <button type="button" id="intake-now-btn" class="btn btn-outline">지금 시각으로</button>
+        </div>
+        <p id="intake-status" class="intake-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="intake-today">
+        <div class="intake-today-header">
+          <h3>오늘 마신 음료</h3>
+          <span id="today-total" class="intake-total">총 0mg</span>
+        </div>
+        <ul id="today-records" class="intake-list"></ul>
+        <p id="today-empty" class="intake-empty">아직 오늘 기록이 없습니다.</p>
+      </div>
+
+      <div class="intake-sleep">
+        <div>
+          <strong>아침 수면 기록</strong>
+          <p id="sleep-summary" class="intake-sleep-summary">오늘 아침 기록이 아직 없습니다.</p>
+        </div>
+        <button type="button" id="open-sleep-modal" class="btn btn-outline">수면 기록하기</button>
+      </div>
     </section>
 
     <!-- ======================================================== -->
@@ -87,6 +139,47 @@
       </div>
     </section>
   </main>
+
+  <!-- [담당 B] 아침 수면 체감 기록 모달 -->
+  <dialog id="sleep-modal" class="sleep-modal" aria-labelledby="sleep-modal-title">
+    <form id="sleep-form" novalidate>
+      <h2 id="sleep-modal-title">아침 수면 기록</h2>
+      <p class="sleep-modal-desc">기상한 날짜 기준으로, 전날 밤 수면을 기록합니다.</p>
+
+      <div class="form-group">
+        <label for="sleep-date">기상한 날짜</label>
+        <input type="date" id="sleep-date" required>
+      </div>
+
+      <fieldset class="sleep-fieldset">
+        <legend>어젯밤 잠드는 건 어땠나요?</legend>
+        <div class="sleep-options">
+          <label><input type="radio" name="sleepOnsetDifficulty" value="easy"> 쉽게 잠들었음</label>
+          <label><input type="radio" name="sleepOnsetDifficulty" value="normal"> 보통</label>
+          <label><input type="radio" name="sleepOnsetDifficulty" value="hard"> 잠들기 어려웠음</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="sleep-fieldset">
+        <legend>아침에 얼마나 개운한가요? (1~5점)</legend>
+        <div class="sleep-options sleep-score">
+          <label><input type="radio" name="refreshScore" value="1"> 1</label>
+          <label><input type="radio" name="refreshScore" value="2"> 2</label>
+          <label><input type="radio" name="refreshScore" value="3"> 3</label>
+          <label><input type="radio" name="refreshScore" value="4"> 4</label>
+          <label><input type="radio" name="refreshScore" value="5"> 5</label>
+        </div>
+        <p class="sleep-score-hint"><span>1 매우 피곤</span><span>5 매우 개운</span></p>
+      </fieldset>
+
+      <p id="sleep-status" class="intake-status" role="status" aria-live="polite"></p>
+
+      <div class="intake-actions sleep-modal-actions">
+        <button type="button" id="close-sleep-modal" class="btn btn-outline">닫기</button>
+        <button type="submit" id="sleep-submit" class="btn btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- 담당자별 JS 스크립트 분리 연결 -->
   <script src="js/main.js"></script>      <!-- 담당 A 전용 -->

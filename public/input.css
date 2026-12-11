@@ -1,0 +1,145 @@
+/* ==========================================================================
+   [담당 B] 섭취 기록 폼 & 아침 수면 기록 모달
+   ========================================================================== */
+
+#section-intake [hidden],
+.sleep-modal [hidden] { display: none !important; }
+
+#section-intake h3 { font-size: 1rem; color: var(--navy-primary); }
+
+.intake-custom {
+  border-left: 3px solid var(--border-color);
+  padding-left: 14px;
+  margin-bottom: 4px;
+}
+
+.intake-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 1.4em;
+  margin: -4px 0 14px;
+}
+
+.intake-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.intake-status { font-size: 0.85rem; min-height: 1.4em; margin-top: 10px; }
+.intake-status.is-success { color: #047857; }
+.intake-status.is-error { color: #b91c1c; }
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+/* 오늘 기록 목록 */
+.intake-today {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+.intake-today-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.intake-total {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.intake-total.is-over { background: #fee2e2; color: #b91c1c; }
+
+.intake-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.intake-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-color);
+  font-size: 0.9rem;
+}
+
+.intake-list time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.intake-list .intake-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.intake-list .intake-mg { color: var(--text-muted); white-space: nowrap; }
+.intake-list .btn { padding: 4px 10px; font-size: 0.8rem; }
+
+.intake-empty { font-size: 0.85rem; color: var(--text-muted); }
+
+/* 수면 기록 진입 영역 */
+.intake-sleep {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--bg-color);
+}
+
+.intake-sleep strong { font-size: 0.95rem; }
+.intake-sleep-summary { font-size: 0.85rem; color: var(--text-muted); }
+
+/* 수면 기록 모달 (<dialog>) */
+.sleep-modal {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 26px 24px;
+  color: var(--text-main);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+
+.sleep-modal::backdrop { background: rgba(15, 23, 42, 0.45); }
+
+.sleep-modal h2 { font-size: 1.15rem; color: var(--navy-primary); margin-bottom: 6px; }
+.sleep-modal-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; }
+
+.sleep-fieldset { border: none; margin-bottom: 16px; }
+.sleep-fieldset legend { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+
+.sleep-options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sleep-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sleep-options label:has(input:checked) {
+  border-color: var(--navy-primary);
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+.sleep-score label { flex: 1; justify-content: center; min-width: 44px; }
+
+.sleep-score-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.sleep-modal-actions { justify-content: flex-end; margin-top: 8px; }
+
+@media (max-width: 480px) {
+  #section-intake { padding: 20px 14px; }
+  .intake-sleep { flex-direction: column; align-items: stretch; }
+}
