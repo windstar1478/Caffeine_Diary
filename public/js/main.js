@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const response = await fetch(`/api/caffeine/status?bedtime=${encodeURIComponent(bedtime)}`);
       const data = await response.json();
+      // 오류 응답이면 화면의 이전 값을 그대로 두고 catch 로 넘긴다 (undefined 표시 방지)
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
 
       // 1. 현재 잔여량 업데이트
       document.getElementById('current-caffeine').textContent = data.currentRemaining;
