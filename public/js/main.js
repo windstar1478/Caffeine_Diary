@@ -1,3 +1,19 @@
+// 남은 허용량(data.allowance)을 한 줄 안내 문구로 변환
+function allowanceMessage(allowance) {
+  if (!allowance) return '';
+
+  if (allowance.status === 'over_bedtime') {
+    return '이미 마신 양만으로 취침 때 50mg을 넘습니다. 오늘은 더 마시지 않는 편이 좋습니다.';
+  }
+  if (allowance.status === 'over_daily') {
+    return '오늘 마신 양이 하루 권고량 400mg에 닿았습니다. 더 마시지 않는 편이 좋습니다.';
+  }
+  if (allowance.status === 'less_than_cup') {
+    return `지금 더 마셔도 되는 양: 약 ${allowance.allowedNowMg}mg. 한 잔(150mg)을 다 마시면 기준을 넘습니다.`;
+  }
+  return `지금 더 마셔도 되는 양: 약 ${allowance.allowedNowMg}mg (150mg 기준 ${allowance.cups}잔). 이미 마신 것까지 반영하면 한 잔은 ${allowance.cutoffTime}까지입니다.`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const bedtimeInput = document.getElementById('target-bedtime-input');
   const applyBedtimeBtn = document.getElementById('apply-bedtime-btn');
@@ -30,6 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 4. 마지노선 시각 업데이트
       document.getElementById('calc-cutoff-time').textContent = data.cutoffTime;
+
+      // 5. 이미 마신 것을 반영한 남은 허용량 업데이트
+      const allowanceEl = document.getElementById('allowance-text');
+      if (allowanceEl) {
+        const message = allowanceMessage(data.allowance);
+        allowanceEl.textContent = message;
+        allowanceEl.hidden = message === '';
+      }
     } catch (error) {
       console.error('카페인 상태 불러오기 실패:', error);
     }

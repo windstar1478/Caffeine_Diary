@@ -6,11 +6,13 @@ const {
   calculateRemainingCaffeine,
   assessSleepRisk,
   calculateCutoffTime,
+  calculateAllowance,
 } = require('../../shared/calcCaffeine');
 
 const RECORDS_PATH = path.join(__dirname, '../../data/records.json');
 
 // GET /api/caffeine/status?bedtime=23:00
+// allowance: 이미 마신 것을 반영한 남은 허용량 { status, allowedNowMg, cups, cutoffTime }. 취침 시각이 잘못되면 null
 router.get('/status', (req, res) => {
   const bedtime = req.query.bedtime || '23:00';
   let records = [];
@@ -31,6 +33,7 @@ router.get('/status', (req, res) => {
   const currentRemaining = calculateRemainingCaffeine(records, now);;
   const risk = assessSleepRisk(records, bedtime, now);
   const cutoffTime = calculateCutoffTime(bedtime);
+  const allowance = calculateAllowance(records, bedtime, now);
 
   res.json({
     currentRemaining,
@@ -38,6 +41,7 @@ router.get('/status', (req, res) => {
     riskLevel: risk.level,
     riskLabel: risk.label,
     cutoffTime,
+    allowance,
   });
 });
 
