@@ -208,3 +208,39 @@ button:disabled { opacity: 0.6; cursor: wait; }
 @media (max-width: 480px) {
   .nl-row { flex-direction: column; }
 }
+
+/* Daily caffeine intake progress */
+.caffeine-progress {
+  margin: 12px 0 16px;
+}
+
+.caffeine-progress-track {
+  width: 100%;
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.caffeine-progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: #22c55e;
+  border-radius: 999px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.caffeine-progress-bar.warning {
+  background-color: #eab308;
+}
+
+.caffeine-progress-bar.danger {
+  background-color: #ef4444;
+}
+
+.caffeine-progress-text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #64748b;
+  text-align: right;
+}

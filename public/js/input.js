@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     todayList: $('today-records'),
     todayEmpty: $('today-empty'),
     todayTotal: $('today-total'),
+    progressBar: $('caffeine-progress-bar'),
+    progressText: $('caffeine-progress-text'),
     sleepSummary: $('sleep-summary'),
     openSleepBtn: $('open-sleep-modal'),
     sleepModal: $('sleep-modal'),
@@ -248,10 +250,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const total = records.reduce((sum, r) => sum + r.caffeineMg, 0);
     const isOver = total > DAILY_LIMIT_MG;
+
     els.todayTotal.textContent = `총 ${formatMg(Math.round(total * 10) / 10)} / 권고 ${DAILY_LIMIT_MG}mg${isOver ? ' 초과' : ''}`;
     els.todayTotal.classList.toggle('is-over', isOver);
-  }
 
+    // 일일 카페인 섭취량 진행바 갱신
+    const percentage = (total / DAILY_LIMIT_MG) * 100;
+    const progressWidth = Math.min(percentage, 100);
+
+    els.progressBar.style.width = `${progressWidth}%`;
+
+    els.progressBar.classList.toggle(
+      'warning', percentage >= 80 && percentage <= 100
+    );
+
+    els.progressBar.classList.toggle(
+      'danger', percentage > 100
+    );
+
+    els.progressBar.setAttribute(
+      'aria-valuenow', String(progressWidth)
+    );
+
+    els.progressBar.setAttribute(
+      'aria-valuetext', `${percentage.toFixed(1)}%`
+    );
+
+    els.progressText.textContent =
+      `일일 기준량 대비 ${percentage.toFixed(1)}%`;
+  }
   async function loadTodayRecords() {
     try {
       const records = await requestJson(`/api/records?date=${localDateString()}`);
