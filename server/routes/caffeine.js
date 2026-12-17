@@ -5,6 +5,7 @@ const router = express.Router();
 const {
   calculateRemainingCaffeine,
   assessSleepRisk,
+  isBedtimePassed,
   calculateCutoffTime,
 } = require('../../shared/calcCaffeine');
 
@@ -37,6 +38,7 @@ router.get('/status', (req, res) => {
     bedtimeRemaining: risk.bedtimeRemaining,
     riskLevel: risk.level,
     riskLabel: risk.label,
+    bedtimePassed: isBedtimePassed(bedtime, now), // true면 bedtimeRemaining은 지금 잔여량
     cutoffTime,
   });
 });
