@@ -36,17 +36,34 @@ function calculateRemainingCaffeine(records, targetDate = new Date()) {
   return Math.round(totalRemaining);
 }
 
-// 2. 목표 취침 시각 기준 예상 잔여량 및 수면 위험도 판정
-function assessSleepRisk(records, bedtimeStr = '23:00', now = new Date()) {
-  const todayStr = getTodayKSTDateStr(now);
+// 목표 취침 시각이 지난 뒤 이 시간 안이면 아직 그날 밤으로 본다 (예: 23:00 취침이면 05:00까지)
+const BEDTIME_GRACE_HOURS = 6;
+const HOUR_MS = 60 * 60 * 1000;
 
-  // 오늘 날짜 + 목표 취침 시각을 KST Date 객체로 생성
-  let bedtimeDate = new Date(`${todayStr}T${bedtimeStr}:00+09:00`);
+// 판정에 쓸 취침 시각을 정한다
+// - 가장 최근에 지난 취침 시각이 6시간 이내이면 "취침 시각이 지남" → 지금 시각 기준
+// - 그 밖에는 다가오는 취침 시각 (자정을 넘겨도 전날 밤 취침 시각을 함께 본다)
+function resolveBedtime(bedtimeStr, now) {
+  const todayBedtime = new Date(`${getTodayKSTDateStr(now)}T${bedtimeStr}:00+09:00`);
+  const lastBedtime = todayBedtime.getTime() <= now.getTime()
+    ? todayBedtime
+    : new Date(todayBedtime.getTime() - 24 * HOUR_MS);
 
-  // 설정한 취침 시각이 현재 시각보다 이미 지났다면 다음 날로 보정
-  if (bedtimeDate.getTime() <= now.getTime()) {
-    bedtimeDate = new Date(bedtimeDate.getTime() + 24 * 60 * 60 * 1000);
+  if (now.getTime() - lastBedtime.getTime() <= BEDTIME_GRACE_HOURS * HOUR_MS) {
+    return { bedtimeDate: now, passed: true };
   }
+  return { bedtimeDate: new Date(lastBedtime.getTime() + 24 * HOUR_MS), passed: false };
+}
+
+// 목표 취침 시각이 지나 지금 잔여량으로 판정하는 중인지
+function isBedtimePassed(bedtimeStr = '23:00', now = new Date()) {
+  return resolveBedtime(bedtimeStr, now).passed;
+}
+
+// 2. 목표 취침 시각 기준 예상 잔여량 및 수면 위험도 판정
+// 취침 시각이 지났으면 다음 날 밤이 아니라 지금 남아 있는 양으로 판정한다
+function assessSleepRisk(records, bedtimeStr = '23:00', now = new Date()) {
+  const { bedtimeDate } = resolveBedtime(bedtimeStr, now);
 
   const bedtimeRemaining = calculateRemainingCaffeine(records, bedtimeDate);
 
@@ -92,5 +109,6 @@ function calculateCutoffTime(bedtimeStr = '23:00', standardDoseMg = 150) {
 module.exports = {
   calculateRemainingCaffeine,
   assessSleepRisk,
+  isBedtimePassed,
   calculateCutoffTime,
 };

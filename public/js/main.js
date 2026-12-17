@@ -13,8 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // 1. 현재 잔여량 업데이트
       document.getElementById('current-caffeine').textContent = data.currentRemaining;
 
-      // 2. 취침 시 예상 잔여량 업데이트
+      // 2. 취침 시 예상 잔여량 업데이트 (취침 시각이 지났으면 지금 잔여량 기준이라고 알림)
       document.getElementById('bedtime-caffeine').textContent = data.bedtimeRemaining;
+      document.getElementById('bedtime-caffeine-label').textContent = data.bedtimePassed
+        ? '목표 취침 시각이 지났어요 · 현재 잔여량'
+        : '취침 시 예상 잔여량';
 
       // 3. 위험도 뱃지 텍스트 & 색상 업데이트
       const badgeEl = document.getElementById('risk-badge');
