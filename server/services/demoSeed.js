@@ -85,7 +85,12 @@ function buildSeedData(seed, now = new Date()) {
 function readJsonArray(filePath) {
   if (!fs.existsSync(filePath)) return [];
   const raw = fs.readFileSync(filePath, 'utf-8').trim();
-  return raw === '' ? [] : JSON.parse(raw);
+  if (raw === '') return [];
+  const data = JSON.parse(raw);
+  if (!Array.isArray(data)) {
+    throw new Error(`${path.basename(filePath)}의 기록은 배열이어야 합니다.`);
+  }
+  return data;
 }
 
 function writeJsonArray(filePath, data) {
